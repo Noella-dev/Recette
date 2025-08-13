@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+        {% extends "base.html" %}
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestionnaire de Recettes</title>
+</head>
+<body>
+    
+    {% block contenu %}
+
+<div class="container">
+    <h1>Gestionnaire de Recettes</h1>
+    <!-- Formulaire de recherche -->
+    <div class="recherche">
+        <h2>Rechercher</h2>
+        <form action="/rechercher" method="post" id="form-recherche">
+            <div class="form-group">
+                <input type="text" name="terme" placeholder="Rechercher..." required>
+                <button type="submit">Rechercher</button>
+            </div>
+        </form>
+        
+        <!-- Affichage des résultats -->
+        {% if resultat %}
+        <div class="resultats">
+            <h3>Résultats de la recherche : {{ terme }}</h3>
+            
+            {% if resultat.recettes %}
+            <h4>Recettes trouvées :</h4>
+            {% for recette in resultat.recettes %}
+            <div class="recette">
+                <h5>{{ recette.nom }}</h5>
+                <p>Ingrédients :</p>
+                <ul>
+                    {% for ingredient in recette.ingredients %}
+                    <li>{{ ingredient }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+            {% endif %}
+            
+            {% if resultat.ingredients %}
+            <h4>Ingrédients trouvés :</h4>
+            <ul>
+                {% for ingredient in resultat.ingredients %}
+                <li>{{ ingredient }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+
+        <!-- Formulaire d'ajout d'ingrédient -->
+        <h2>Ajouter un ingrédient</h2>
+        <form action="/ajouter_ingredient" method="post">
+            <div class="form-group">
+                <label for="nom">Nom:</label>
+                <input type="text" id="nom" name="nom" required>
+            </div>
+            <div class="form-group">
+                <label for="quantite">Quantité:</label>
+                <input type="number" id="quantite" name="quantite" required>
+            </div>
+            <div class="form-group">
+                <label for="unite">Unité:</label>
+                <input type="text" id="unite" name="unite" value="g" required>
+            </div>
+            <button type="submit">Ajouter</button>
+        </form>
+
+        <!-- Formulaire de création de recette -->
+        <h2>Créer une recette</h2>
+        <form action="/creer_recette" method="post">
+            <div class="form-group">
+                <label for="nom">Nom:</label>
+                <input type="text" id="nom" name="nom" required>
+            </div>
+            <div class="form-group">
+                <label for="ingredients">Ingrédients (nom,quantité par ligne):</label>
+                <textarea id="ingredients" name="ingredients" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="instructions">Instructions:</label>
+                <textarea id="instructions" name="instructions" required></textarea>
+            </div>
+            <button type="submit">Créer</button>
+        </form>
+
+        <!-- Affichage des recettes -->
+        <h2>Recettes</h2>
+        {% for recette in recettes %}
+        <div class="recette">
+            <h3>{{ recette.nom }}</h3>
+            <h4>Ingrédients:</h4>
+            {% for ingredient in recette.ingredients %}
+            <div class="ingredient">
+                {{ ingredient }}
+            </div>
+            {% endfor %}
+            <h4>Instructions:</h4>
+            <p>{{ recette.instructions }}</p>
+        </div>
+        {% endfor %}
+
+        <!-- Affichage du stock -->
+        <h2>Stock d'ingrédients</h2>
+        {% for nom, ingredient in ingredients.items() %}
+        <div class="ingredient">
+            {{ ingredient }}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+</body>
+</html>
